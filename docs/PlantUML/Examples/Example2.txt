@@ -1,0 +1,14 @@
+@startuml
+
+[First component]
+[Another component] as Comp2  
+component Comp3
+component [Last\ncomponent] as Comp4
+
+Comp2 . Comp4 : prueba
+
+Comp3 - Comp4 : prueba2
+
+Comp4 --> [First component] : prueba3
+
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor customer
+actor clerk
+actor punkhead
+rectangle checkout {
+  customer -- (checkout)
+  punkhead --> (checkout)
+  (checkout) .> (payment) : include
+  (help) .> (checkout) : extends
+  (checkout) -- clerk
+}
+@enduml

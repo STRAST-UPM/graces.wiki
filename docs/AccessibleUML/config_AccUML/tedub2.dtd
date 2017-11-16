@@ -1,0 +1,62 @@
+<!-- The TeDUB diagram DTD -->
+<!-- version 3.0 -->
+<!-- 23 June 2004 -->
+
+<!-- The topmost element is the DIAGRAM, which contains diagram-level information -->
+<!ELEMENT diagram (cname, name, type, data, contents, bookmarks)>
+<!ATTLIST diagram languageVersion CDATA #REQUIRED>
+
+<!-- BOOKMARKS contains the bookmarks for a diagram, set by the user through the UI.-->
+<!ELEMENT bookmarks	(bookmark)*	>
+<!-- A BOOKMARK consists of a unique identifier for a node (CNAME) and the user-provided name for the bookmark (e.g. "That strange component").
+     It defaults to the NAME of the node. -->
+<!ELEMENT bookmark	(cname, name)	>
+
+<!ELEMENT type		(#PCDATA)	>
+
+<!-- Contents of the diagram -->
+<!ELEMENT contents	(node*,connection*)		>
+
+<!-- NODE elements are the building blocks of a TeDUB diagram.  All information on content is stored in NODE element -->
+<!ELEMENT node 		(cname, name, type, data, kids, location?, shape?, annotation, polyline?)	>
+<!ATTLIST node isStartingPoint (y|n) #REQUIRED>
+<!-- CNAME = Canonical name, a unique (for that diagram) string identifying one and only one node. This should probably be an attribute, I realise now. -->
+<!ELEMENT cname 	(#PCDATA)	>
+<!-- NAME = User-friendly name obtained from diagram analysis or the user. -->
+<!ELEMENT name		(#PCDATA)	>
+<!-- DATA = holds information in a flexible fashion. -->
+<!ATTLIST name machineGenerate (true|false) #IMPLIED >
+<!ELEMENT data		(item)*		>
+<!-- ITEM = one "piece" of information.  This is of the form [item what="resistance"]35ohms[/item].  -->
+<!ELEMENT item		(#PCDATA)	>
+<!ATTLIST item	what 	CDATA #REQUIRED	>
+<!-- KIDS = child nodes in the hierarchy - so a given node's items in the DOM are currentNode.selectSingleNode("kids").childNodes or similar.  -->
+<!ELEMENT kids		(node)*		>
+<!-- ANNOTATION = text added by a user.  Can be saved with the diagram.  Not formatted at present (no markup, plain text, no newlines) -->
+<!ELEMENT annotation	(#PCDATA)	>
+
+<!ELEMENT polyline (point)* >
+<!--polyline is closed if it is a polygon, i.e. the first and the last point are connected -->
+<!ATTLIST polyline closed (y|n) #REQUIRED>
+
+<!ELEMENT point EMPTY>
+<!ATTLIST point x CDATA #REQUIRED>
+<!ATTLIST point y CDATA #REQUIRED>
+
+<!-- LOCATION = holds an (x,y) location on the diagram - assumed to be the location after any transformation, not the accurate location on the original -->
+<!-- x = horizontal, y = vertical, from origin at bottom-left. -->
+<!ELEMENT location	(#PCDATA)	>
+<!ATTLIST location      x	CDATA #REQUIRED >
+<!ATTLIST location	y	CDATA #REQUIRED >
+
+<!ELEMENT connection (source-end?, target-end?, data)	>
+<!ATTLIST connection directed (y|n) #REQUIRED >
+<!ATTLIST connection type CDATA #IMPLIED >
+
+<!-- contain the cnames of the connected nodes-->
+<!ATTLIST connection sourceNode CDATA #REQUIRED >
+<!ATTLIST connection targetNode CDATA #REQUIRED >
+
+<!-- both ends are semantically the same, but it seems useful to me to make the position (the corresponding node) explicit -->
+<!ELEMENT source-end (item*) >
+<!ELEMENT target-end (item*) >

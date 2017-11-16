@@ -1,0 +1,40 @@
+@startuml
+Class01 "1" *-- "many" Class02 : contains
+
+
+Class03 o-- Class04 : aggregation
+
+Class05 --> "1" Class06
+Class07 .. Class08
+Class09 -- Class10
+
+
+Class11 <|.. Class12
+Class13 --> Class14
+Class15 ..> Class16
+Class17 ..|> Class18
+Class19 <--* Class20
+
+Class21 #-- Class22
+Class23 x-- Class24
+Class25 }-- Class26
+Class27 +-- Class28
+Class29 ^-- Class30
+
+Class01 : equals()
+Class02 : getData()
+Class02 : getInteger()
+
+class class03 {
+  String data
+  void methods()
+}
+
+class Dummy {
+ {static} -field1
+ {abstract} #field2
+ ~method1()
+ +method2()
+}
+
+@enduml
